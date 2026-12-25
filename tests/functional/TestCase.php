@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Smile\GdprDump\Tests\Functional;
 
+use PDO;
 use PHPUnit\Framework\TestCase as BaseTestCase;
 use RuntimeException;
 use Smile\GdprDump\AppKernel;
@@ -86,13 +87,41 @@ abstract class TestCase extends BaseTestCase
             unset($connectionParams['name']);
             self::$database = new Database($connectionParams);
 
-            // Create the tables
-            $connection = self::$database->getConnection();
-            $statement = $connection->prepare(self::getDatabaseDump());
-            $statement->executeQuery();
+            self::loadFixture();
         }
 
         return self::$database;
+    }
+
+    /**
+     * Recreate the tables and data of the test database.
+     */
+    protected static function loadFixture(): void
+    {
+        self::importSql(self::getDatabaseDump());
+    }
+
+    /**
+     * Execute a string that contains one or more SQL statements.
+     *
+     * @throws RuntimeException
+     */
+    protected static function importSql(string $sql): void
+    {
+        $pdo = self::getDatabase()->getConnection()->getNativeConnection();
+        if (!$pdo instanceof PDO) {
+            throw new RuntimeException('The database connection does not use PDO.');
+        }
+
+        $statement = $pdo->query($sql);
+        if ($statement === false) {
+            throw new RuntimeException('Failed to execute the SQL statements.');
+        }
+
+        // PDO reports the error of a statement only when its result set is reached
+        while ($statement->nextRowset()) {
+            continue;
+        }
     }
 
     /**

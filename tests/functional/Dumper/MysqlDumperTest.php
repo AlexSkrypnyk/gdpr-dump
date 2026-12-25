@@ -18,6 +18,7 @@ final class MysqlDumperTest extends TestCase
      */
     protected function setUp(): void
     {
+        self::loadFixture();
         $this->dumpFile = $this->getResource('var/dump.sql');
     }
 

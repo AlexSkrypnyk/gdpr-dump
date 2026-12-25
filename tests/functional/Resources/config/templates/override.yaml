@@ -1,0 +1,4 @@
+---
+tables:
+    stores:
+        where: 'store_id = 1'
