@@ -85,9 +85,11 @@ abstract class TestCase extends BaseTestCase
             $connectionParams = $config->get('database');
             $connectionParams['dbname'] = $connectionParams['name'];
             unset($connectionParams['name']);
-            self::$database = new Database($connectionParams);
-
+            $database = new Database($connectionParams);
+            self::$database = $database;
             self::loadFixture();
+
+            return $database;
         }
 
         return self::$database;

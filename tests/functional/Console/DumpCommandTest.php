@@ -94,7 +94,7 @@ final class DumpCommandTest extends DumpTestCase
     protected function runCommand(array $files, array $options = []): array
     {
         $paths = array_map(fn (string $file): string => self::getResource('config/templates/' . $file), $files);
-        $command = [PHP_BINARY, self::getBasePath() . '/bin/gdpr-dump', ...$paths, ...$options];
+        $command = array_values([PHP_BINARY, self::getBasePath() . '/bin/gdpr-dump', ...$paths, ...$options]);
 
         $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
         if ($process === false) {
