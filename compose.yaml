@@ -3,6 +3,7 @@ services:
         build:
             context: 'docker/php-cli'
             args:
+                PHP_VERSION: '${PHP_VERSION:-8.3}'
                 APP_UID: '${UID}'
                 APP_GID: '${GID}'
         environment:

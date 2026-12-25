@@ -1,4 +1,5 @@
-FROM php:8.1-cli-alpine
+ARG PHP_VERSION=8.3
+FROM php:${PHP_VERSION}-cli-alpine
 
 # Install required PHP extensions
 RUN docker-php-ext-install pdo_mysql

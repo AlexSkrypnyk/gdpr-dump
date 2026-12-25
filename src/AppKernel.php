@@ -26,7 +26,7 @@ final class AppKernel
     /**
      * Run the application.
      *
-     * The console command is not lazy-loaded (cf. https://symfony.com/doc/6.2/console/lazy_commands.html)
+     * The console command is not lazy-loaded (cf. https://symfony.com/doc/current/console/lazy_commands.html)
      * because this feature is not useful in a single command application.
      *
      * @throws Exception
@@ -38,7 +38,7 @@ final class AppKernel
 
         /** @var Command $defaultCommand */
         $defaultCommand = $this->container->get($command);
-        $application->add($defaultCommand);
+        $application->addCommand($defaultCommand);
         $application->setDefaultCommand((string) $defaultCommand->getName(), true);
         $application->run();
     }
@@ -97,7 +97,7 @@ final class AppKernel
     /**
      * Build the service container.
      *
-     * The container is not cached (cf. https://symfony.com/doc/6.2/components/dependency_injection/compilation.html#dumping-the-configuration-for-performance)
+     * The container is not cached (cf. https://symfony.com/doc/current/components/dependency_injection/compilation.html#dumping-the-configuration-for-performance)
      * because the cache file would contain hardcoded paths (e.g. app_root).
      * It would prevent the phar file from working.
      */
