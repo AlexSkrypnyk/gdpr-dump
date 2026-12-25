@@ -57,6 +57,16 @@ final class ConditionBuilderTest extends TestCase
     }
 
     /**
+     * Assert that an exception is thrown when a quoted string in the condition interpolates a variable.
+     */
+    public function testErrorOnInterpolatedVariable(): void
+    {
+        $builder = new ConditionBuilder();
+        $this->expectException(RuntimeException::class);
+        $builder->build('{{id}} === "{$id}"');
+    }
+
+    /**
      * Assert that an exception is thrown when the condition contains a variable assignment.
      */
     public function testErrorOnAssignmentOperator(): void

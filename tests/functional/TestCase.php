@@ -44,6 +44,9 @@ abstract class TestCase extends BaseTestCase
         if (self::$kernel === null) {
             self::$kernel = new AppKernel();
             self::$kernel->boot();
+
+            // PHPUnit marks a test as risky when it leaves an error handler registered
+            restore_error_handler();
         }
 
         return self::$kernel->getContainer();

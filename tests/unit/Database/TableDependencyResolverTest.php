@@ -184,11 +184,11 @@ final class TableDependencyResolverTest extends TestCase
         $metadataMock->method('getTableForeignKeys')
             ->willReturnMap($foreignKeyMap);
 
-        $configMock = $this->createMock(DumperConfigInterface::class);
-        $configMock->method('getFilterPropagationSettings')
+        $configStub = $this->createStub(DumperConfigInterface::class);
+        $configStub->method('getFilterPropagationSettings')
             ->willReturn(new FilterPropagationSettings(true, $ignoredForeignKeys));
 
-        return new TableDependencyResolver($metadataMock, $configMock);
+        return new TableDependencyResolver($metadataMock, $configStub);
     }
 
     /**
